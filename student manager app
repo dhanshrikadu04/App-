@@ -1,0 +1,42 @@
+student={}
+
+while True:
+    print("\n-----STUDENT MANAGER APP-----")
+    print("1.Add student")
+    print("2.View student")
+    print("Check Result")
+    print("Exit")
+
+    choice = input("Enter your Choise:")
+
+    #add student
+    if choice =="1":
+        name = input("Enter student Name:").strip().lower()
+        marks = int(input("Enter Marks"))
+        student[name] = marks 
+        print(f"{name}successfully Added!")
+    #view Students
+    elif choice == "2":
+        if not student:
+            print("No student Found!")
+        else:
+            for name, marks in student.items():
+                print(name,":",marks)
+    #check result            
+    elif choice =="3":
+        name = input("Enter student Name").strip().lower()
+        if name in student:
+            marks = student[name]
+
+            if marks >= 40:
+                print("PASS")
+            else:
+                print("FAIL")    
+        else:
+            print("student Not Found!")        
+        #exit
+    elif choice =="4":
+        print("Exiting.....")
+        break
+    else:
+        print("Invalid Input!")
